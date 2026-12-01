@@ -40,7 +40,7 @@ Always use the latest stable versions. Before any modification, verify and updat
 
 - **PHP base image** — `php:X.Y-cli-trixie` (track the latest stable PHP minor, e.g. 8.5 → 8.6 when released, and the current Debian stable release).
 - **Composer** — `composer:2` (floating tag is fine; pin to `composer:2.x` if reproducibility matters).
-- **GitHub Actions** — every `uses:` is pinned to a full commit SHA with the release tag in a trailing comment (`@<sha> # v6.1.0`); the repository enforces SHA pinning, so a tag reference fails the run. Dependabot (`.github/dependabot.yml`, every Tuesday, 7-day cooldown) proposes the bumps; when bumping by hand, resolve the tag to its commit SHA (dereference annotated tags) and validate with `actionlint` and `zizmor`.
+- **GitHub Actions** — every `uses:` is pinned to a full commit SHA with the release tag in a trailing comment (`@<sha> # v6.1.0`); the repository enforces SHA pinning, so a tag reference fails the run. Dependabot (`.github/dependabot.yml`, Mondays and Thursdays, 7-day cooldown) proposes the bumps; when bumping by hand, resolve the tag to its commit SHA (dereference annotated tags) and validate with `actionlint` and `zizmor`.
 
 ## Extension List (compiled-in)
 
