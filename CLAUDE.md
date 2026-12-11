@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Overview
 
 This repo is a Docker image (`ghcr.io/brei0x/php-cli-workspace`) providing a PHP CLI environment for Symfony development. It bundles Composer 2 and a standard set of PHP extensions. The same `Dockerfile` is parameterised by a `PHP_VERSION` build arg and published for **PHP 8.3, 8.4 and 8.5** from a single CI matrix.
@@ -36,23 +34,21 @@ The image is published for **`linux/arm64` and `linux/amd64`**, each built on it
 
 ## Version Policy
 
-Always use the latest stable versions. Before any modification, verify and update if needed:
+When a change touches the `Dockerfile` or a workflow, check these and update the ones that are behind:
 
 - **PHP base image** — `php:X.Y-cli-trixie` (track the latest stable PHP minor, e.g. 8.5 → 8.6 when released, and the current Debian stable release).
 - **Composer** — `composer:2` (floating tag is fine; pin to `composer:2.x` if reproducibility matters).
 - **GitHub Actions** — every `uses:` is pinned to a full commit SHA with the release tag in a trailing comment (`@<sha> # v6.1.0`); the repository enforces SHA pinning, so a tag reference fails the run. Dependabot (`.github/dependabot.yml`, Mondays and Thursdays, 7-day cooldown) proposes the bumps; when bumping by hand, resolve the tag to its commit SHA (dereference annotated tags) and validate with `actionlint` and `zizmor`.
 
-## Extension List (compiled-in)
+## Extensions
 
-`bcmath bz2 exif fileinfo gd intl mbstring pcntl pdo_mysql pdo_pgsql pgsql sodium sockets xsl zip`
-
-> `curl`, `openssl`, and `opcache` are built into the official `php:*-cli-*` images — do not add them to `docker-php-ext-install`.
+The compiled-in list is the `docker-php-ext-install` line of the `Dockerfile`. `curl`, `openssl` and `opcache` are built into the official `php:*-cli-*` images: do not add them there.
 
 When adding a new extension, add both the system-level `apt-get install` dependency (if any) and the `docker-php-ext-install` entry in the same `RUN` block.
 
 ## Xdebug
 
-Installed via `pecl install xdebug` (latest stable; 3.5.3 as of 2026-10-21). Configured in `/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini`.
+Installed via `pecl install xdebug` (latest stable). Configured in `/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini`.
 
 - `xdebug.mode=off` by default — enable at runtime with `XDEBUG_MODE=debug`.
 - `client_host=host.docker.internal`, `client_port=9003`, `idekey=PHPSTORM`.
